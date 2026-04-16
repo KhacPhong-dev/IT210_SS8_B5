@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Tour</title>
+</head>
+<body>
+
+<h2>Tạo Tour</h2>
+
+<form th:action="@{/tour/create}" th:object="${tour}" method="post">
+
+    <div>
+        <label>Mã tour:</label>
+        <input type="text" th:field="*{tourCode}" />
+        <small style="color:red"
+               th:if="${#fields.hasErrors('tourCode')}"
+               th:errors="*{tourCode}"></small>
+    </div>
+
+    <div>
+        <label>Giá người lớn:</label>
+        <input type="number" th:field="*{adultPrice}" />
+    </div>
+
+    <div>
+        <label>Giá trẻ em:</label>
+        <input type="number" th:field="*{childPrice}" />
+        <small style="color:red"
+               th:if="${#fields.hasErrors('childPrice')}"
+               th:errors="*{childPrice}"></small>
+    </div>
+
+    <div>
+        <label>Ngày khởi hành:</label>
+        <input type="date" th:field="*{startDate}" />
+        <small style="color:red"
+               th:if="${#fields.hasErrors('startDate')}"
+               th:errors="*{startDate}"></small>
+    </div>
+
+    <div>
+        <label>Ngày kết thúc:</label>
+        <input type="date" th:field="*{endDate}" />
+        <small style="color:red"
+               th:if="${#fields.hasErrors('endDate')}"
+               th:errors="*{endDate}"></small>
+    </div>
+
+    <button type="submit">Tạo</button>
+
+</form>
+
+</body>
+</html>
